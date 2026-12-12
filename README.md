@@ -1,8 +1,8 @@
-# `q`
+[![CI][ci-shield]][ci-url]
+[![Release][release-shield]][release-url]
+[![GitHub tag][tag-shield]][tag-url]
 
-[![CI](https://github.com/c3-oss/q/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/q/actions/workflows/ci.yml)
-[![Release](https://github.com/c3-oss/q/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/q/actions/workflows/release.yml)
-[![License: CC0 1.0](https://img.shields.io/badge/license-CC0%201.0-lightgrey.svg)](LICENSE)
+# `q`
 
 > a read-only, multi-database query CLI
 
@@ -17,6 +17,14 @@ echo "$CONN_STRING" | q -f json 'select id, email from users limit 10'
 `q` is read-only. It never mutates data: it runs inside an engine read-only
 session where the driver supports one, **and** classifies every statement and
 rejects any mutation or DDL before execution.
+
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/q/ci.yml?label=ci&logo=github&style=flat-square
+[ci-url]: https://github.com/c3-oss/q/actions/workflows/ci.yml
+[release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/q/release.yml?label=release&logo=github&style=flat-square
+[release-url]: https://github.com/c3-oss/q/actions/workflows/release.yml
+[tag-shield]: https://img.shields.io/github/tag/c3-oss/q.svg?logo=git&logoColor=FFF&style=flat-square
+[tag-url]: https://github.com/c3-oss/q/tags
+
 
 ## Install
 
@@ -35,6 +43,7 @@ docker run --rm -i ghcr.io/c3-oss/q:latest --help
 ```
 
 Or build from source: `just build` produces `bin/q`.
+
 
 ## Supported engines
 
@@ -55,6 +64,7 @@ Query syntax is native to each engine: SQL for Postgres/MySQL/SQLite, the
 MongoDB query language for MongoDB, native commands for Redis, and PartiQL for
 DynamoDB.
 
+
 ## Connection string and credentials
 
 The connection string is a secret, so it is **never** a positional argument or
@@ -67,6 +77,7 @@ flag (argv leaks into shell history and `ps`). `q` resolves it in this order:
 DynamoDB credentials are never in the URL — only the region and an optional
 custom endpoint are. Credentials resolve through the standard AWS credential
 chain (environment, `~/.aws`, SSO, IAM role).
+
 
 ## Output formats
 
@@ -95,6 +106,7 @@ $ echo "$PG" | q -f json 'select id, email, prefs from users limit 2'
 {"id":2,"email":"alan@example.com","prefs":{"theme":"light"}}]
 ```
 
+
 ## Read-only guarantee
 
 Every adapter enforces read-only in two independent layers:
@@ -110,6 +122,7 @@ Every adapter enforces read-only in two independent layers:
 MongoDB has no read-only session; run `q` as a read-only database user for a
 defense-in-depth engine layer.
 
+
 ## Commands
 
 | Command | Purpose |
@@ -122,6 +135,7 @@ defense-in-depth engine layer.
 Flags: `-f`/`--format` (`csv`\|`json`\|`table`), `--timeout` (Go duration, e.g.
 `30s`; `0` means no limit), and `--log-level` (logs go to stderr).
 
+
 ## Exit codes
 
 | Code | Meaning |
@@ -132,6 +146,7 @@ Flags: `-f`/`--format` (`csv`\|`json`\|`table`), `--timeout` (Go duration, e.g.
 | `3` | Connection or authentication failure. |
 | `4` | Query execution error. |
 | `5` | Read-only violation — the query was rejected as mutating or DDL. |
+
 
 ## Examples
 
@@ -165,6 +180,7 @@ echo "$Q_CONNECTION_STRING" | q test-connection
 echo "$PG" | q 'delete from users'   # → q: refused: 'DELETE' is not a read-only operation
 ```
 
+
 ## Build from source
 
 This repo uses [devbox](https://www.jetify.com/devbox) for a pinned toolchain
@@ -182,6 +198,21 @@ Integration tests run each engine in an ephemeral container via
 [testcontainers-go](https://golang.testcontainers.org/) behind the
 `integration` build tag; SQLite uses a temporary file.
 
+
+## Documentation map
+
+[Documentation index](docs/README.md)
+
+- [Install q](#install)
+- [Choose an engine](#supported-engines)
+- [Connect to a database](#connection-string-and-credentials)
+- [Understand read-only limits](#read-only-guarantee)
+- [Run queries](#examples)
+- [Handle exit codes](#exit-codes)
+
+For repository conventions and local checks, see [`AGENTS.md`](AGENTS.md).
+
+
 ## License
 
 To the extent possible under law, [Caian Ertl][me] has waived __all copyright
@@ -192,6 +223,6 @@ you like with this project! [`^C ^V`][kopimi]
 [![License][cc-shield]][cc-url]
 
 [me]: https://github.com/upsetbit
-[cc-shield]: https://forthebadge.com/images/badges/cc-0.svg
-[cc-url]: http://creativecommons.org/publicdomain/zero/1.0
+[cc-shield]: .github/assets/cc-0.svg
+[cc-url]: https://creativecommons.org/publicdomain/zero/1.0/
 [kopimi]: https://kopimi.com
