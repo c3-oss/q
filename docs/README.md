@@ -1,6 +1,10 @@
-# Documentation
+# Docs: q
 
-Use this directory for project-specific deep dives, architecture notes, runbooks,
-and operational references after creating a repository from the template.
+[Project overview](../README.md)
 
-Keep the root `README.md` focused on quick start and everyday commands.
+- [Install q](../README.md#install)
+- [Choose an engine](../README.md#supported-engines)
+- [Connect to a database](../README.md#connection-string-and-credentials)
+- [Understand read-only limits](../README.md#read-only-guarantee)
+- [Run queries](../README.md#examples)
+- [Handle exit codes](../README.md#exit-codes)

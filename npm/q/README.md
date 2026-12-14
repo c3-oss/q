@@ -1,4 +1,4 @@
-# @c3-oss/q
+# `@c3-oss/q`
 
 A read-only, multi-database query CLI.
 
